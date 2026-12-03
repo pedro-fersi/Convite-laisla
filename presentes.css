@@ -1,0 +1,266 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #f4cbc7;
+    color: #9e6255;
+}
+
+
+/* Estrutura da página */
+
+/* Fundo floral fixo */
+.pagina-presentes {
+    position: relative;
+
+    width: 100%;
+    max-width: 430px;
+
+    height: 100vh;
+    height: 100dvh;
+
+    margin: 0 auto;
+    padding: 24px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image: url("./assets/background-presente.svg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-color: #f5d2cd;
+
+    overflow: hidden;
+}
+
+
+/* Cartão principal */
+
+/* Carta central com rolagem interna */
+.cartao {
+    position: relative;
+
+    width: 100%;
+    height: 85%;
+    max-height: 770px;
+
+    background: rgba(255, 250, 245, 0.96);
+
+    border: 2px solid #dca797;
+    border-radius: 22px;
+
+    padding: 25px 18px 35px;
+
+    box-shadow:
+        0 10px 30px rgba(137, 76, 63, 0.18),
+        inset 0 0 0 5px rgba(255, 245, 237, 0.9);
+
+    text-align: center;
+
+    /* Rolagem apenas dentro da carta */
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    /* Esconde a barra de rolagem */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+/* Esconde a barra no Chrome, Edge e Safari */
+.cartao::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* Voltar ao convite */
+.voltar {
+    display: block;
+    text-align: left;
+    color: #a66c60;
+    text-decoration: none;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+/* Cabeçalho */
+.cabecalho {
+    text-align: center;
+}
+
+/* Monograma LH original em SVG */
+.monograma {
+    display: block;
+
+    width: 105px;
+    height: auto;
+
+    margin: 0 auto 20px;
+
+    object-fit: contain;
+
+    border: none;
+    background: transparent;
+}
+
+.subtitulo {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #b88b7c;
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: 400;
+    margin-top: 10px;
+    color: #a8685a;
+}
+
+.ornamento {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 18px 0;
+}
+
+h2 {
+    font-size: 26px;
+    font-weight: 400;
+    color: #ac7465;
+}
+
+.introducao {
+    margin: 18px auto 35px;
+    max-width: 290px;
+
+    font-size: 14px;
+    line-height: 1.7;
+    color: #a47b71;
+}
+
+/* Categorias */
+.categoria {
+    background: rgba(255, 238, 232, 0.56);
+    border: 1px solid rgba(204, 147, 131, 0.45);
+    border-radius: 16px;
+
+    padding: 23px 12px;
+    margin: 14px 0;
+}
+
+.numero {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #c89a87;
+    margin-bottom: 8px;
+}
+
+.categoria h3 {
+    font-size: 23px;
+    font-weight: 400;
+    color: #a9685d;
+}
+
+.descricao {
+    font-size: 13px;
+    color: #b18b7e;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.marcas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.marcas span {
+    display: inline-block;
+
+    border: 1px solid #dab0a2;
+    background: #fffaf6;
+    color: #a57568;
+
+    padding: 9px 12px;
+    border-radius: 20px;
+
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+/* Divisórias */
+.divisor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 18px 0;
+}
+
+.ornamento-frame {
+    display: block;
+    width: 177px;
+    max-width: 85%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Rodapé */
+.rodape {
+    padding-top: 28px;
+}
+
+.rodape p {
+    font-size: 13px;
+    font-style: italic;
+}
+
+.rodape strong {
+    display: block;
+    margin-top: 8px;
+
+    font-weight: 400;
+    font-size: 24px;
+    color: #aa6c5c;
+}
+
+/* Celulares menores */
+@media (max-width: 360px) {
+    .pagina-presentes {
+        padding: 15px 10px;
+    }
+
+    .cartao {
+        padding: 20px 12px 28px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .categoria h3 {
+        font-size: 21px;
+    }
+}

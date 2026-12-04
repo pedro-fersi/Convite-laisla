@@ -15,7 +15,7 @@
 
         <section class="cartao">
 
-            <a class="voltar" href="./index.html">
+            <a class="voltar" href="./index.html#convite-aberto">
                 ← Voltar ao convite
             </a>
 
@@ -107,6 +107,39 @@
 
         </section>
     </main>
+
+    <script>
+        const voltar = document.querySelector(".voltar");
+        const reduzirMovimento = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        voltar.addEventListener("click", (event) => {
+            if (
+                reduzirMovimento.matches ||
+                event.ctrlKey ||
+                event.metaKey ||
+                event.shiftKey ||
+                event.altKey ||
+                event.button !== 0
+            ) {
+                return;
+            }
+
+            event.preventDefault();
+
+            document.body.classList.add("is-leaving");
+
+            setTimeout(() => {
+                window.location.assign(voltar.href);
+            }, 250);
+        });
+
+        window.addEventListener("pageshow", () => {
+            document.body.classList.remove("is-leaving");
+        });
+    </script>
+
 </body>
 
 </html>

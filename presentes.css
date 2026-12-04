@@ -264,3 +264,38 @@ h2 {
         font-size: 21px;
     }
 }
+
+/* ENTRADA SUAVE DA CARTA */
+.cartao {
+    animation: entradaCartao 0.45s ease-out both;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+@keyframes entradaCartao {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SAÍDA SUAVE */
+body.is-leaving .cartao {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* ACESSIBILIDADE */
+@media (prefers-reduced-motion: reduce) {
+    .cartao {
+        animation: none;
+        transition: none;
+    }
+}

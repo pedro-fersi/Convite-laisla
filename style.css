@@ -37,10 +37,11 @@ body {
     height: 100vh;
     height: 100dvh;
 
-    margin: 0;
+    margin: 0 auto;
     overflow: hidden;
 
-    background: #f6cfc8;
+    background-color: #f6cfc8;
+    background-image: none;
 
     container-type: inline-size;
 
@@ -113,17 +114,22 @@ body.is-leaving .scene {
 /* CAMADA 1: BACKGROUND FLORAL */
 .start-screen .layer-bg {
     position: absolute;
-    inset: 0;
+
+    top: 0;
+    left: 0;
 
     display: block;
 
     width: 100%;
     height: 100%;
 
+    max-width: none;
+
     object-fit: cover;
-    object-position: center;
+    object-position: center center;
 
     pointer-events: none;
+    z-index: 0;
 }
 
 /* CAMADA 2: MONOGRAMA LH */

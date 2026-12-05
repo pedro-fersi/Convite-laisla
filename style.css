@@ -1,45 +1,50 @@
+
 /* =========================================
-   CONVITE DA LAISLA — ESTILOS GERAIS
+   CONVITE DA LAISLA — CSS PRINCIPAL
    ========================================= */
 
+/* RESET */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html,
 body {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
 }
 
 body {
-  height: 100vh;
-  height: 100dvh;
+    height: 100vh;
+    height: 100dvh;
 
-  display: grid;
-  place-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-  background: #f6cfc8;
-  font-family: Georgia, "Times New Roman", serif;
+    background: #f6cfc8;
+    font-family: Georgia, "Times New Roman", serif;
 }
 
-/* CENÁRIO PRINCIPAL */
+/* =========================================
+   CENÁRIO PRINCIPAL
+   ========================================= */
 
-/* CENÁRIO PRINCIPAL */
 .scene {
     position: relative;
 
     width: 100%;
-    height: 100vh;
+    max-width: 430px;
+
+    height: 100%;
     height: 100dvh;
 
-    max-width: 430px;
     margin: 0 auto;
-
     overflow: hidden;
+
     background: #f6cfc8;
 
     container-type: inline-size;
@@ -49,7 +54,7 @@ body {
         transform 0.25s ease;
 }
 
-/* Celulares: ocupa toda a largura */
+/* Ocupa toda a largura dos celulares */
 @media (max-width: 600px) {
     .scene {
         width: 100vw;
@@ -57,20 +62,16 @@ body {
     }
 }
 
-
-/* Transição para outra página */
+/* Transição ao navegar para presentes */
 body.is-leaving .scene {
-  opacity: 0;
-  transform: translateY(-8px) scale(0.99);
+    opacity: 0;
+    transform: translateY(-8px) scale(0.99);
 }
 
-
 /* =========================================
-   CONTROLE DAS TRÊS TELAS
+   CONTROLE DAS TELAS
    ========================================= */
 
-
-/* TODAS AS TELAS OCUPAM O MESMO ESPAÇO */
 .screen {
     position: absolute;
     inset: 0;
@@ -81,54 +82,41 @@ body.is-leaving .scene {
     opacity: 0;
     pointer-events: none;
 
+    overflow: hidden;
+
     transition: opacity 0.35s ease;
 }
 
-
 .start-screen {
-  z-index: 1;
+    z-index: 1;
 }
 
 .video-screen {
-  z-index: 2;
+    z-index: 2;
 }
 
 .final-screen {
-  z-index: 3;
+    z-index: 3;
 }
 
 .screen.active {
-  opacity: 1;
-  pointer-events: auto;
+    opacity: 1;
+    pointer-events: auto;
 }
-
 
 /* =========================================
-   TELA 1 — BACKGROUND + LH + ENVELOPE
+   TELA 1 — ELEMENTOS EM CAMADAS
    ========================================= */
 
-/* Tela inicial ocupa todo o cenário */
-.start-screen {
-  position: absolute;
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  overflow: hidden;
-}
-
-/* CAMADA 1: BACKGROUND FLORAL */
-
-/* BACKGROUND FLORAL EM TELA CHEIA */
+/* Background floral */
 .start-screen .layer-bg {
     position: absolute;
     inset: 0;
 
+    display: block;
+
     width: 100%;
     height: 100%;
-
-    display: block;
 
     object-fit: cover;
     object-position: center center;
@@ -137,294 +125,244 @@ body.is-leaving .scene {
     z-index: 0;
 }
 
-
-/* CAMADA 2: MONOGRAMA LH */
+/* Monograma LH superior */
 .start-screen .layer-logo {
-  position: absolute;
+    position: absolute;
 
-  left: 50%;
-  top: 12.8%;
+    left: 50%;
+    top: 12.8%;
 
-  width: min(47.7%, 210px);
-  height: auto;
+    width: min(47.7%, 210px);
+    height: auto;
 
-  transform: translateX(-50%);
+    transform: translateX(-50%);
+    object-fit: contain;
 
-  object-fit: contain;
-  pointer-events: none;
+    pointer-events: none;
+    z-index: 2;
 }
 
-/* TEXTO "TOQUE PARA ABRIR" */
+/* Texto de abertura */
 .start-screen .tap-text {
-  position: absolute;
+    position: absolute;
 
-  left: 50%;
-  top: 49%;
+    left: 50%;
+    top: 49%;
 
-  transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
 
-  color: #fff8f4;
+    color: #fff8f4;
 
-  font-size: clamp(16px, 5cqw, 22px);
-  text-align: center;
-  white-space: nowrap;
+    font-size: 20px;
+    font-size: clamp(16px, 5cqw, 22px);
 
-  text-shadow:
-    0 2px 8px rgba(111, 60, 51, 0.55);
+    text-align: center;
+    white-space: nowrap;
 
-  pointer-events: none;
-  z-index: 10;
+    text-shadow:
+        0 2px 8px rgba(111, 60, 51, 0.55);
+
+    pointer-events: none;
+    z-index: 10;
 }
 
-/* CAMADA 3: ENVELOPE FECHADO */
+/* Envelope fechado */
 .start-screen .envelope-layer {
-  position: absolute;
+    position: absolute;
 
-  left: 50%;
-  top: 54%;
+    left: 50%;
+    top: 54%;
 
-  width: min(67.2%, 290px);
-  aspect-ratio: 262 / 197;
+    width: min(67.2%, 290px);
+    aspect-ratio: 262 / 197;
 
-  transform: translateX(-50%);
+    transform: translateX(-50%);
+
+    z-index: 5;
 }
 
-/* Imagem do envelope */
 .start-screen .envelope-img {
-  display: block;
+    display: block;
 
-  width: 100%;
-  height: 100%;
+    width: 100%;
+    height: 100%;
 
-  object-fit: contain;
-  pointer-events: none;
+    object-fit: contain;
+
+    pointer-events: none;
 }
 
-/* BOTÃO INVISÍVEL SOBRE O SELO */
+/* Área clicável do selo */
 .start-screen .seal-button {
-  position: absolute;
+    position: absolute;
 
-  left: 50%;
-  top: 60%;
+    left: 50%;
+    top: 60%;
 
-  transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
 
-  width: 25%;
-  min-width: 44px;
-  aspect-ratio: 1;
+    width: 25%;
+    min-width: 44px;
+    aspect-ratio: 1;
 
-  border: none;
-  border-radius: 50%;
-  background: transparent;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
 
-  cursor: pointer;
-  touch-action: manipulation;
+    cursor: pointer;
+    touch-action: manipulation;
 
-  z-index: 20;
+    z-index: 20;
 }
 
 .start-screen .seal-button:focus-visible {
-  outline: 3px solid #9b6457;
-  outline-offset: 4px;
+    outline: 3px solid #9b6457;
+    outline-offset: 4px;
 }
-
 
 /* =========================================
    TELA 2 — VÍDEO DE ABERTURA
-   CONFIGURAÇÃO PROVISÓRIA
    ========================================= */
 
-
-/* =========================================
-   VÍDEO E TELA FINAL — TAMANHO UNIFICADO
-   ========================================= */
-
-
-/* VÍDEO E TELA FINAL */
-.video-screen,
-.final-screen {
+.video-screen > video {
     position: absolute;
     inset: 0;
 
+    display: block;
+
     width: 100%;
     height: 100%;
 
-    max-width: none;
-    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center center;
+
+    background: #f6cfc8;
 
     transform: none;
-    overflow: hidden;
 }
-
-/* VÍDEO */
-.video-screen video {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center center;
-}
-
-/* IMAGEM FINAL */
-.final-screen > img {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center center;
-}
-
-
-
-/* CONTAINER DOS BOTÕES */
-.buttons {
-  position: absolute;
-
-  left: 50%;
-  bottom: 1%;
-
-  width: 86%;
-
-  transform:
-    translateX(-50%) translateY(15px);
-
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-
-  gap: 6px;
-
-  opacity: 0;
-  pointer-events: none;
-
-  transition:
-    opacity 0.65s ease,
-    transform 0.65s ease;
-
-  z-index: 20;
-}
-
-/* APARIÇÃO DOS BOTÕES */
-.final-screen.active .buttons {
-  opacity: 1;
-
-  transform: translateX(-50%) translateY(0);
-
-  pointer-events: auto;
-  transition-delay: 0.2s;
-}
-
-/* BOTÕES INDIVIDUAIS */
-.action-button {
-  flex: 1;
-  min-width: 0;
-
-  text-align: center;
-  text-decoration: none;
-
-  color: #fffaf6;
-
-  font-size: clamp(8px, 2.2cqw, 10px);
-  line-height: 1.15;
-
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-
-  text-shadow:
-    0 1px 2px rgba(80, 42, 34, 0.9),
-    0 2px 5px rgba(80, 42, 34, 0.65);
-}
-
-/* ÍCONES */
-.action-button img {
-  display: block;
-
-  width: 60%;
-  max-width: 62px;
-  height: auto;
-
-  aspect-ratio: 1;
-  object-fit: contain;
-
-  margin: 0 auto 4px;
-
-  filter:
-    drop-shadow(0 5px 8px rgba(90, 50, 42, 0.22));
-}
-
-/* FUNDO DISCRETO DOS TEXTOS */
-.action-button span {
-  display: inline-block;
-
-  padding: 2px 5px;
-  border-radius: 6px;
-
-  background: rgba(80, 42, 34, 0.10);
-
-  backdrop-filter: blur(1.5px);
-  -webkit-backdrop-filter: blur(1.5px);
-}
-
 
 /* =========================================
-   AJUSTES DE ACESSIBILIDADE
+   TELA 3 — CONVITE FINAL
+   ========================================= */
+
+.final-screen > img {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center center;
+}
+
+/* =========================================
+   BOTÕES DA TELA FINAL
+   ========================================= */
+
+.buttons {
+    position: absolute;
+
+    left: 50%;
+    bottom: 1%;
+
+    width: 86%;
+
+    transform:
+        translateX(-50%) translateY(15px);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 6px;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s ease;
+
+    z-index: 20;
+}
+
+/* Entrada dos botões */
+.final-screen.active .buttons {
+    opacity: 1;
+
+    transform: translateX(-50%) translateY(0);
+
+    pointer-events: auto;
+    transition-delay: 0.2s;
+}
+
+/* Botões individuais */
+.action-button {
+    flex: 1;
+    min-width: 0;
+
+    text-align: center;
+    text-decoration: none;
+
+    color: #fffaf6;
+
+    font-size: 9px;
+    font-size: clamp(8px, 2.2cqw, 10px);
+    line-height: 1.15;
+
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+
+    text-shadow:
+        0 1px 2px rgba(80, 42, 34, 0.9),
+        0 2px 5px rgba(80, 42, 34, 0.65);
+}
+
+/* Imagens dos botões */
+.action-button img {
+    display: block;
+
+    width: 60%;
+    max-width: 62px;
+    height: auto;
+
+    aspect-ratio: 1;
+    object-fit: contain;
+
+    margin: 0 auto 4px;
+
+    filter:
+        drop-shadow(
+            0 5px 8px rgba(90, 50, 42, 0.22)
+        );
+}
+
+/* Fundo discreto das legendas */
+.action-button span {
+    display: inline-block;
+
+    padding: 2px 5px;
+    border-radius: 6px;
+
+    background: rgba(80, 42, 34, 0.10);
+
+    backdrop-filter: blur(1.5px);
+    -webkit-backdrop-filter: blur(1.5px);
+}
+
+/* =========================================
+   ACESSIBILIDADE
    ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
-  .scene,
-  .screen,
-  .buttons {
-    transition-duration: 0.01ms;
-    transition-delay: 0ms;
-  }
-}
-
-/* =========================================
-   CORREÇÃO DE ENQUADRAMENTO DAS TRÊS TELAS
-   ========================================= */
-
-.scene {
-    width: 100vw;
-    max-width: none;
-    height: 100vh;
-    height: 100dvh;
-}
-
-/* Todas as cenas com a mesma área */
-.start-screen,
-.video-screen,
-.final-screen {
-    position: absolute !important;
-    inset: 0 !important;
-
-    width: 100% !important;
-    height: 100% !important;
-
-    max-width: none !important;
-    aspect-ratio: auto !important;
-
-    transform: none !important;
-}
-
-/* Vídeo e imagem sem margens */
-.video-screen video,
-.final-screen > img {
-    position: absolute !important;
-    inset: 0 !important;
-
-    display: block !important;
-
-    width: 100% !important;
-    height: 100% !important;
-
-    max-width: none !important;
-
-    object-fit: cover !important;
-    object-position: center center !important;
+    .scene,
+    .screen,
+    .buttons {
+        transition-duration: 0.01ms;
+        transition-delay: 0ms;
+    }
 }

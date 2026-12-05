@@ -384,3 +384,47 @@ body.is-leaving .scene {
     transition-delay: 0ms;
   }
 }
+
+/* =========================================
+   CORREÇÃO DE ENQUADRAMENTO DAS TRÊS TELAS
+   ========================================= */
+
+.scene {
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+}
+
+/* Todas as cenas com a mesma área */
+.start-screen,
+.video-screen,
+.final-screen {
+    position: absolute !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none !important;
+    aspect-ratio: auto !important;
+
+    transform: none !important;
+}
+
+/* Vídeo e imagem sem margens */
+.video-screen video,
+.final-screen > img {
+    position: absolute !important;
+    inset: 0 !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none !important;
+
+    object-fit: cover !important;
+    object-position: center center !important;
+}

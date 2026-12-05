@@ -342,17 +342,104 @@ body.is-leaving .scene {
 }
 
 /* Fundo discreto das legendas */
+
+/* =========================================
+   QUATRO BOTÕES DA TELA FINAL
+   ========================================= */
+
+.buttons {
+    position: absolute;
+
+    left: 50%;
+    bottom: 1%;
+
+    width: 96%;
+
+    transform: translateX(-50%) translateY(15px);
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+
+    gap: 3px;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s ease;
+
+    z-index: 20;
+}
+
+/* Estilo dos quatro botões */
+.action-button {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: #fffaf6;
+    font-size: clamp(7px, 1.9cqw, 9px);
+    font-weight: 700;
+    line-height: 1.15;
+
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+
+    cursor: pointer;
+
+    text-shadow:
+        0 1px 2px rgba(80, 42, 34, 0.9),
+        0 2px 5px rgba(80, 42, 34, 0.65);
+}
+
+/* Imagens dos ícones */
+.action-button img {
+    display: block;
+
+    width: clamp(39px, 13cqw, 54px);
+    height: auto;
+
+    aspect-ratio: 1;
+    object-fit: contain;
+
+    margin: 0 auto 5px;
+
+    filter:
+        drop-shadow(0 4px 6px rgba(90, 50, 42, 0.22));
+}
+
+/* Legendas */
 .action-button span {
-    display: inline-block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-    padding: 2px 5px;
-    border-radius: 6px;
+    width: 100%;
+    min-height: 28px;
 
+    padding: 2px 1px;
+
+    border-radius: 5px;
     background: rgba(80, 42, 34, 0.10);
 
-    backdrop-filter: blur(1.5px);
-    -webkit-backdrop-filter: blur(1.5px);
+    white-space: normal;
+    overflow-wrap: normal;
 }
+
 
 /* =========================================
    ACESSIBILIDADE

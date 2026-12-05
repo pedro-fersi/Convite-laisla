@@ -1,0 +1,116 @@
+
+/* ========================================
+   TRAJES — CONVITE DA LAISLA
+   ======================================== */
+
+/* Introdução */
+.pagina-trajes .introducao {
+    margin-bottom: 28px;
+}
+
+/* Cartões dos trajes */
+.traje-categoria {
+    padding: 28px 14px;
+    margin: 16px 0;
+}
+
+/* Nome do traje */
+.traje-principal {
+    margin-top: 15px;
+
+    font-size: 24px;
+    font-weight: 400;
+
+    color: #995d50;
+}
+
+/* ========================================
+   AVISO SOBRE A PALETA ROSA
+   ======================================== */
+
+.aviso-paleta {
+    margin-top: 28px;
+    padding: 24px 15px;
+
+    background: rgba(255, 239, 235, 0.75);
+
+    border: 1px solid #e4b9aa;
+    border-radius: 16px;
+
+    text-align: center;
+}
+
+.aviso-paleta h3 {
+    font-size: 21px;
+    font-weight: 400;
+
+    color: #a9685d;
+    margin-bottom: 14px;
+}
+
+.aviso-paleta p {
+    max-width: 280px;
+    margin: 0 auto;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: #a47b71;
+}
+
+/* Amostras ilustrativas de rosa */
+.amostras-rosa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+    margin: 22px auto 10px;
+}
+
+.amostras-rosa span {
+    display: block;
+
+    width: 27px;
+    height: 27px;
+
+    border-radius: 50%;
+
+    border: 2px solid #fffaf5;
+
+    box-shadow:
+        0 2px 6px rgba(120, 70, 65, 0.17);
+}
+
+.rosa-1 { background: #f7d4dc; }
+.rosa-2 { background: #efb5c3; }
+.rosa-3 { background: #e49bad; }
+.rosa-4 { background: #ca7895; }
+.rosa-5 { background: #b76985; }
+
+.aviso-paleta small {
+    display: block;
+
+    font-size: 11px;
+    color: #b18b7e;
+}
+
+/* Rodapé */
+.pagina-trajes .rodape {
+    padding-bottom: 8px;
+}
+
+/* Telas menores */
+@media (max-width: 360px) {
+    .traje-principal {
+        font-size: 21px;
+    }
+
+    .aviso-paleta {
+        padding: 20px 12px;
+    }
+
+    .aviso-paleta h3 {
+        font-size: 19px;
+    }
+}

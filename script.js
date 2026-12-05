@@ -6,8 +6,8 @@ const finalScreen = document.getElementById("finalScreen");
 const openButton = document.getElementById("openButton");
 const openingVideo = document.getElementById("openingVideo");
 
-const giftLink = document.querySelector(
-    'a[href="./presentes.html"]'
+const pageLinks = document.querySelectorAll(
+    'a[href="./presentes.html"], a[href="./trajes.html"]'
 );
 
 const reducedMotion = window.matchMedia(
@@ -79,8 +79,12 @@ openingVideo.addEventListener("error", () => {
 });
 
 // Transição suave para a lista de presentes
-if (giftLink) {
-    giftLink.addEventListener("click", (event) => {
+
+// Transição suave para páginas internas
+pageLinks.forEach((link) => {
+
+    link.addEventListener("click", (event) => {
+
         if (
             reducedMotion.matches ||
             event.ctrlKey ||
@@ -97,10 +101,13 @@ if (giftLink) {
         document.body.classList.add("is-leaving");
 
         setTimeout(() => {
-            window.location.assign(giftLink.href);
+            window.location.assign(link.href);
         }, 250);
+
     });
-}
+
+});
+
 
 // Corrige a aparência ao retornar pelo navegador
 window.addEventListener("pageshow", () => {

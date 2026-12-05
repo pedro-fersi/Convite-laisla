@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Trajes | Laisla Heloise</title>
+
+    <!-- Reutiliza o visual da página de presentes -->
+    <link rel="stylesheet" href="./presentes.css">
+    <link rel="stylesheet" href="./trajes.css">
+</head>
+
+<body>
+
+    <main class="pagina-presentes pagina-trajes">
+
+        <section class="cartao">
+
+            <!-- Voltar ao convite -->
+            <a class="voltar"
+               href="./index.html#convite-aberto">
+                ← Voltar ao convite
+            </a>
+
+            <!-- CABEÇALHO -->
+            <header class="cabecalho">
+
+                <img
+                    src="./assets/logo-lh.svg"
+                    alt="Monograma LH"
+                    class="monograma"
+                />
+
+                <span class="subtitulo">15 ANOS DE</span>
+
+                <h1>Laisla Heloise</h1>
+
+                <div class="ornamento">
+                    <img
+                        src="./assets/frames.svg"
+                        alt=""
+                        class="ornamento-frame"
+                    />
+                </div>
+
+                <h2>Trajes</h2>
+
+                <p class="introducao">
+                    Para celebrar esse momento especial,
+                    preparamos algumas orientações de
+                    vestimenta para nossa noite.
+                </p>
+
+            </header>
+
+            <!-- TRAJE MASCULINO -->
+            <section class="categoria traje-categoria">
+
+                <div class="numero">01</div>
+
+                <h3>Homens</h3>
+
+                <p class="traje-principal">
+                    Esporte fino
+                </p>
+
+            </section>
+
+            <!-- ORNAMENTO -->
+            <div class="divisor">
+                <img
+                    src="./assets/frames.svg"
+                    alt=""
+                    class="ornamento-frame"
+                />
+            </div>
+
+            <!-- TRAJE FEMININO -->
+            <section class="categoria traje-categoria">
+
+                <div class="numero">02</div>
+
+                <h3>Mulheres</h3>
+
+                <p class="traje-principal">
+                    Vestido longo
+                </p>
+
+            </section>
+
+            <!-- AVISO SOBRE AS CORES -->
+            <aside class="aviso-paleta">
+
+                <h3>Uma observação especial</h3>
+
+                <p>
+                    Pedimos gentilmente que evitem
+                    vestidos nas cores da paleta rosa
+                    da festa.
+                </p>
+
+                <div class="amostras-rosa"
+                     aria-hidden="true">
+                    <span class="rosa-1"></span>
+                    <span class="rosa-2"></span>
+                    <span class="rosa-3"></span>
+                    <span class="rosa-4"></span>
+                    <span class="rosa-5"></span>
+                </div>
+
+                <small>
+                    Exemplos de tons de rosa
+                </small>
+
+            </aside>
+
+            <!-- RODAPÉ -->
+            <footer class="rodape">
+
+                <div class="ornamento">
+                    <img
+                        src="./assets/frames.svg"
+                        alt=""
+                        class="ornamento-frame"
+                    />
+                </div>
+
+                <p>Espero você para essa noite especial!</p>
+
+                <strong>Laisla Heloise</strong>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+    <!-- Transição suave ao voltar -->
+    <script>
+        const voltar = document.querySelector(".voltar");
+
+        const reduzirMovimento = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        voltar.addEventListener("click", (event) => {
+            if (
+                reduzirMovimento.matches ||
+                event.ctrlKey ||
+                event.metaKey ||
+                event.shiftKey ||
+                event.altKey ||
+                event.button !== 0
+            ) {
+                return;
+            }
+
+            event.preventDefault();
+
+            document.body.classList.add("is-leaving");
+
+            setTimeout(() => {
+                window.location.assign(voltar.href);
+            }, 250);
+        });
+
+        window.addEventListener("pageshow", () => {
+            document.body.classList.remove("is-leaving");
+        });
+    </script>
+
+</body>
+
+</html>

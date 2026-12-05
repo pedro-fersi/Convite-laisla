@@ -13,15 +13,31 @@
 <body>
   <main class="scene">
 
-    <!-- Tela inicial -->
-    <section class="screen start-screen active" id="startScreen">
-      <img src="./assets/cena-inicial.png" alt="Convite fechado" />
 
+    <!-- PRIMEIRA TELA: ELEMENTOS EM CAMADAS -->
+    <section class="screen start-screen active" id="startScreen">
+
+      <!-- Camada 1: Background floral -->
+      <img class="layer-bg" src="./assets/background-convite.svg" alt="" />
+
+      <!-- Camada 2: Logo LH superior -->
+      <img class="layer-logo" src="./assets/lh-topo.svg" alt="Monograma LH" />
+
+      <!-- Texto de abertura -->
       <p class="tap-text">Toque para abrir</p>
 
-      <button class="seal-button" id="openButton" aria-label="Abrir convite">
-      </button>
+      <!-- Camada 3: Envelope fechado -->
+      <div class="envelope-layer">
+
+        <img class="envelope-img" src="./assets/envelope-fechado.svg" alt="Envelope fechado" />
+
+        <!-- Área clicável sobre o selo -->
+        <button class="seal-button" id="openButton" type="button" aria-label="Abrir convite"></button>
+
+      </div>
+
     </section>
+
 
     <!-- Vídeo de abertura -->
     <section class="screen video-screen" id="videoScreen">

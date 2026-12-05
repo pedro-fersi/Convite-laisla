@@ -453,3 +453,18 @@ body.is-leaving .scene {
         transition-delay: 0ms;
     }
 }
+/* =========================================
+   REMOVER DESTAQUE AO TOCAR NOS BOTÕES
+   ========================================= */
+
+a,
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Evita seleção acidental dos ícones e textos */
+.action-button,
+.seal-button {
+    -webkit-user-select: none;
+    user-select: none;
+}

@@ -342,3 +342,97 @@ body {
     min-width: 0;
     font-size: clamp(8px, 2.4cqw, 10px);
 }
+
+/* =========================================
+   LAYOUT RESPONSIVO — CONVITE PRINCIPAL
+   Mesmo conceito da página de presentes
+   ========================================= */
+
+/* Remove o fundo rosa/desfocado anterior */
+body::before {
+    display: none;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+
+    display: block;
+    background: #f6cfc8;
+}
+
+/* Background floral ocupa a tela inteira */
+.scene {
+    position: relative;
+
+    width: 100vw;
+    max-width: none;
+
+    height: 100vh;
+    height: 100dvh;
+
+    aspect-ratio: auto;
+    margin: 0;
+
+    background-image: url("./assets/background-presente.svg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+    container-type: inline-size;
+}
+
+/* As três cenas mantêm a mesma proporção */
+.screen {
+    position: absolute;
+    inset: auto;
+
+    left: 50%;
+    top: 50%;
+
+    width: min(100vw, 46.2085vh, 430px);
+    width: min(100vw, 46.2085dvh, 430px);
+
+    height: auto;
+    aspect-ratio: 390 / 844;
+
+    transform: translate(-50%, -50%);
+}
+
+/* Preserva as imagens sem recortes */
+.screen > img,
+.screen > video {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Mantém os botões proporcionais à cena */
+.buttons {
+    width: 86%;
+    bottom: 4.5%;
+    gap: 8px;
+}
+
+/* Texto responsivo */
+.tap-text {
+    font-size: clamp(16px, 4.5vw, 22px);
+}
+
+/* Área de toque do selo */
+.seal-button {
+    width: 22%;
+    aspect-ratio: 1;
+}

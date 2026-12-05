@@ -436,3 +436,37 @@ body {
     width: 22%;
     aspect-ratio: 1;
 }
+
+/* =====================================
+   AJUSTE DOS BOTÕES NA TELA FINAL
+   ===================================== */
+
+.buttons {
+    /* Aproxima os botões da base do cenário */
+    bottom: 1%;
+
+    /* Mantém os três centralizados */
+    width: 86%;
+    gap: 6px;
+}
+
+/* Reduz os ícones para não sobrepor a carta */
+.action-button img {
+    width: 60%;
+    max-width: 62px;
+    height: auto;
+
+    aspect-ratio: 1;
+    object-fit: contain;
+
+    margin: 0 auto 4px;
+}
+
+/* Mantém os textos centralizados */
+.action-button {
+    flex: 1;
+    min-width: 0;
+
+    font-size: clamp(8px, 2.2cqw, 10px);
+    text-align: center;
+}
